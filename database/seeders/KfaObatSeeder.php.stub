@@ -12,7 +12,7 @@ class KfaObatSeeder extends CsvSeeder
      * @return void
      */
     public function __construct(){
-        $this->file = base_path().'/database/seeders/csv/kfa_obat.csv.stub';
+        $this->file = base_path().'/database/seeders/csv/kfa_obat.csv';
         $this->tablename = config('satusehatintegration.kfa_obat_table_name');
         $this->delimiter = ';';
 

@@ -77,11 +77,6 @@ class SatusehatIntegrationServiceProvider extends ServiceProvider
             );
         }
 
-        // Publish ICD 10 csv data
-        $this->publishes([
-            __DIR__.'/../database/seeders/csv/icd10.csv.stub' => database_path('/seeders/csv/icd10.csv'),
-        ], 'icd10');
-
         // Publish Seeder for ICD 10
         if (! class_exists('Icd10Seeder')) {
             $this->publishes([
@@ -98,10 +93,6 @@ class SatusehatIntegrationServiceProvider extends ServiceProvider
             );
         }
 
-        // Publish Kode Wilayah Indonesia csv data
-        $this->publishes([
-            __DIR__.'/../database/seeders/csv/kode_wilayah_indonesia.csv.stub' => database_path('/seeders/csv/kode_wilayah_indonesia.csv'),
-        ], 'kodewilayahindonesia');
 
         // Publish Seeder for Kode Wilayah Indonesia
         if (! class_exists('KodeWilayahIndonesiaSeeder')) {
@@ -140,12 +131,6 @@ class SatusehatIntegrationServiceProvider extends ServiceProvider
             );
         }
 
-        // Publish KFA csv data
-        $this->publishes([
-            __DIR__.'/../database/seeders/csv/kfa_obat.csv.stub' => database_path('/seeders/csv/kfa_obat.csv.stub'),
-            __DIR__.'/../database/seeders/csv/kfa_alkes.csv.stub' => database_path('/seeders/csv/kfa_alkes.csv.stub'),
-            __DIR__.'/../database/seeders/csv/kfa_bza.csv.stub' => database_path('/seeders/csv/kfa_bza.csv.stub'),
-        ], 'kfa');
 
         // Publish KFA Seeders (obat / alkes / bza)
         if (! class_exists('KfaSeeder')) {

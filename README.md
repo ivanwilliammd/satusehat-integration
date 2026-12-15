@@ -48,7 +48,7 @@ Built on the official [SATUSEHAT Platform Guidelines](https://satusehat.kemkes.g
 - **SSRequest / SSResponse** — HTTP client with OAuth2 + retry
 - **Durable queue + worker** — SQLite-backed, retry/DLQ, rate limiting, monitoring
 - **SSValidationError** — maps 558 SATUSEHAT validation rule codes to human messages
-- Master data: ICD-10, Kode Wilayah Indonesia, KFA v2
+- Master data: seeders for ICD-10, ICD-9-CM, Kemkes Term, KFA (obat/alkes/BZA), KPTL, kode wilayah, CVX, UCUM — the CSV files themselves are downloaded from [terminology.ivanmd.id/unduh](https://terminology.ivanmd.id/unduh) (see [Master data](#master-data-seed-datasets))
 
 Deploy as standalone PHP or integrate with Laravel via the service provider.
 
@@ -108,6 +108,56 @@ $map    = $term->map('icd10', 'snomed', 'E11');              // lintas terminolo
 ```
 
 ---
+
+
+## Master data (seed datasets)
+
+The CSV exports are **not bundled** in the package any more (they were 107 MB inside `vendor/`).
+Download them from the terminology portal and drop each file into `database/seeders/csv/<name>.csv`;
+the seeders read exactly that path.
+
+```text
+1. open https://terminology.ivanmd.id/unduh
+2. pick a dataset, verify your e-mail (the download link lasts 24 hours)
+3. save the file as database/seeders/csv/<dataset>.csv
+4. publish and run the seeder
+   php artisan vendor:publish --provider="Satusehat\\Integration\\SatusehatIntegrationServiceProvider" --tag=icd10
+   php artisan db:seed --class=Icd10Seeder
+```
+
+| Dataset on /unduh | Save as | Seeder | Delimiter |
+|---|---|---|---|
+| `cvx` | `cvx.csv` | `CvxSeeder` | `;` |
+| `icd10` | `icd10.csv` | `Icd10Seeder` | `;` |
+| `icd9cm` | `icd9cm.csv` | `Icd9cmSeeder` | `,` |
+| `kemkesterm` | `kemkesterm.csv` | `KemkesTermSeeder` | `;` |
+| `kfa_obat` | `kfa_obat.csv` | `KfaObatSeeder` (`KfaSeeder` = legacy alias) | `;` |
+| `kfa_alkes` | `kfa_alkes.csv` | `KfaAlkesSeeder` | `;` |
+| `kfa_bza` | `kfa_bza.csv` | `KfaBzaSeeder` | `;` |
+| `kode_wilayah_indonesia` | `kode_wilayah_indonesia.csv` | `KodeWilayahIndonesiaSeeder` | `;` |
+| `kptl_base` | `kptl_base.csv` | `KptlBaseSeeder` | `;` |
+| `kptl_base_modifier_mapping` | `kptl_base_modifier_mapping.csv` | `KptlBaseModifierMappingSeeder` | `;` |
+| `kptl_kamar` | `kptl_kamar.csv` | `KptlKamarSeeder` | `;` |
+| `kptl_modifier` | `kptl_modifier.csv` | `KptlModifierSeeder` | `;` |
+| `ucum` | `ucum.csv` | `UcumSeeder` | `;` |
+
+The table columns shipped by this package are aligned with the current `/unduh` exports (KFA:
+`display_name`, `product_template_code`, `registrar`, `fornas`, `zat_aktif`, `kfa_updated_at` …
+KPTL kamar: `nama_tindakan_dan_layanan`). If you created the table from an older release, republish
+the migration or add the missing columns before seeding.
+
+Datasets that the portal cannot serve, because it only redistributes what its licence allows:
+
+| File | Why it is not on /unduh | Where to get it |
+|---|---|---|
+| `snomedct.csv` | SNOMED CT licence | your SNOMED International / NLM licensed export |
+| `loinc.csv`, `loinc_answer.csv` | LOINC licence | your LOINC account download |
+| `fhirr4term.csv`, `fhirr4vs.csv` | derived from the FHIR R4 specification, not a terminology dataset | build from the R4 specification packages |
+
+The same list is in [database/seeders/csv/README.md](database/seeders/csv/README.md).
+Datasets on the portal without a seeder in this package (`kfa_obat_ingredient`, `icd9cm_codes`,
+`kptl_base_codes`, `kptl_entries`, `kptl_modifiers`, `kptl_room_services`) can be imported by your own
+seeder.
 
 ## Architecture
 
@@ -664,6 +714,7 @@ resource and the offending elements. Off by default — see [docs/STRICT_R4.md](
 | [CHANGELOG](CHANGELOG.md) | Version history and release notes |
 | [Wiki](https://github.com/ivanwilliammd/satusehat-integration/wiki) | Full documentation |
 | [Installation](https://github.com/ivanwilliammd/satusehat-integration/wiki/Installation) | composer require, publish config, env setup |
+| [Seed data](https://github.com/ivanwilliammd/satusehat-integration/wiki/Seed-Data) | download master-data CSVs from terminology.ivanmd.id/unduh and seed them |
 | [Usage](https://github.com/ivanwilliammd/satusehat-integration/wiki/Usage) | OAuth, Patient, Encounter, Condition, Bundle, KFA |
 | [Features](https://github.com/ivanwilliammd/satusehat-integration/wiki/Features) | Full feature matrix |
 | [Onboarding](https://github.com/ivanwilliammd/satusehat-integration/wiki/Onboarding) | SATUSEHAT developer account setup |

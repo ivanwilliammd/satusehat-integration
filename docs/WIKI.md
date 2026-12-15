@@ -1,7 +1,7 @@
 # Wiki: what it guarantees, and how to update it
 
 The GitHub wiki (`ivanwilliammd/satusehat-integration.wiki.git`) is the user-facing documentation of
-the package. Pages: `Home`, `Installation`, `Onboarding`, `Usage`, `Features`, `PayloadBuilder`,
+the package. Pages: `Home`, `Installation`, `Seed-Data`, `Onboarding`, `Usage`, `Features`, `PayloadBuilder`,
 `FHIR-Resources`, `FHIR-DataTypes`, `SSRequest-SSResponse`, `Validation-Rule-Numbers`,
 `Error-Handling`, `Parity`, `Status-Parity`.
 

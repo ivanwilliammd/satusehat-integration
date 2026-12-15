@@ -1,6 +1,27 @@
 # Changelog
 
-## Unreleased
+## v4.20.0 - 2026-12-16
+
+### Changed — master data is downloaded, not shipped
+- **39 MB of raw HL7 sources removed** from `fhir-docs/sources/hl7-r4/` (profiles-resources 34 MB,
+  profiles-types, search-parameters). They were unmodified R4 downloads, unused at runtime; the
+  re-download commands are in `fhir-docs/README.md`. Package tree without vendor: 46 MB → 7.6 MB.
+
+- **Package is ~107 MB lighter.** `database/seeders/csv/*.csv.stub` (SNOMED CT 44 MB, LOINC 20 MB,
+  LOINC answer 12 MB, FHIR R4 term/valueset 17 MB, KFA, KPTL, ICD-10, ICD-9-CM, Kemkes Term, kode
+  wilayah, CVX, UCUM) no longer ship inside `vendor/`. Download them from
+  <https://terminology.ivanmd.id/unduh> and save each file as `database/seeders/csv/<dataset>.csv`;
+  the README and the wiki page `Seed-Data` carry the dataset → seeder → delimiter table.
+- Seeder stubs now read `<name>.csv` (they used `<name>.csv.stub` for fhirr4term, fhirr4vs,
+  kemkesterm, kfa_obat, kfa_alkes, kfa_bza and ucum, so a file saved under the portal's name was
+  ignored).
+- `vendor:publish --tag=icd10|kodewilayahindonesia|kfa` no longer copies CSVs (there are none); the
+  migrations and seeder classes still publish under those tags.
+- **KFA / KPTL migrations match the current exports**: `satusehat_kfa`, `satusehat_kfa_obat`,
+  `satusehat_kfa_alkes` (product_template_code, registrar, fornas, med_dev_* …), `satusehat_kfa_bza`
+  and `satusehat_kptl_kamar` (`nama_tindakan_dan_layanan`). Tables created by an older release need
+  the new columns before seeding the downloaded files.
+
 
 ### Added
 

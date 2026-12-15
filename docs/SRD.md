@@ -69,7 +69,7 @@ anything from `Queue`.
 | `src/Console/Commands/` | 3 | artisan queue commands |
 | `src/Tenancy/` | 1 | `TenantCredentialResolver` |
 | `src/` root | 5 | `OAuth2Client`, `TerminologyClient`, `TerminologyQueryBuilder`, `KYC`, service provider |
-| `database/seeders/csv/*.stub` | 18 | master-data datasets shipped as stubs |
+| `database/seeders/csv/*.csv` | 0 shipped | master-data exports, downloaded from terminology.ivanmd.id/unduh |
 
 ## 5. Public contract
 
@@ -138,9 +138,10 @@ process can serve several tenants without overwriting each other.
 `Worker::process(limit)` → `RateLimiter::wait()` → send → `markSuccess` / `markFailed` → attempts
 exhausted → `markDlq`. `QueueStatusSatusehat` prints per-status counts and the DLQ contents.
 
-**Master data**: `database/seeders/csv/*.csv.stub` files (18) are copied to `.csv` at publish time and
-read by the seeders (separator `;`, with a header row). A migration for `.stub` ships for applications
-that want the dataset stored locally.
+**Master data**: the CSV exports are not shipped (107 MB). They are downloaded from
+`terminology.ivanmd.id/unduh` and saved as `database/seeders/csv/<dataset>.csv`; the seeders read that
+path (separator `;`, `,` for ICD-9-CM, with a header row). SNOMED CT, LOINC and the FHIR R4
+term/valueset files are licence-restricted and never served by the portal.
 
 ## 7. Compatibility rules
 

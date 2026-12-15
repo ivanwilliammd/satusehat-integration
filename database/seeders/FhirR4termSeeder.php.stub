@@ -12,7 +12,7 @@ class FhirR4termSeeder extends CsvSeeder
      * @return void
      */
     public function __construct(){
-        $this->file = base_path().'/database/seeders/csv/fhirr4term.csv.stub';
+        $this->file = base_path().'/database/seeders/csv/fhirr4term.csv';
         $this->tablename = config('satusehatintegration.fhirr4term_table_name');
         $this->delimiter = ';';
     }

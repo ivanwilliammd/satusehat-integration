@@ -6,32 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateSatusehatKfaBzaTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::connection(config('satusehatintegration.database_connection_master'))->create(config('satusehatintegration.kfa_bza_table_name'), function (Blueprint $table) {
+        Schema::connection(config('satusehatintegration.database_connection_master'))->create(config('kfa_bza_table_name'), function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('kfa_code');
-            $table->string('zat_aktif')->nullable();
-            $table->string('kekuatan')->nullable();
+            $table->string('kfa_code', 32)->unique();
+            $table->text('zat_aktif')->nullable();
+            $table->string('kekuatan', 255)->nullable();
             $table->text('name')->nullable();
-            $table->boolean('active')->nullable();
-            $table->string('status')->nullable();
+            $table->boolean('active')->nullable()->default(true);
+            $table->string('status', 32)->nullable()->default('valid');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
-        Schema::connection(config('satusehatintegration.database_connection_master'))->dropIfExists(config('satusehatintegration.kfa_bza_table_name'));
+        Schema::connection(config('satusehatintegration.database_connection_master'))->dropIfExists(config('kfa_bza_table_name'));
     }
 }

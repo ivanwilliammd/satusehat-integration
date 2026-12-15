@@ -6,46 +6,45 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateSatusehatKfaAlkesTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::connection(config('satusehatintegration.database_connection_master'))->create(config('satusehatintegration.kfa_alkes_table_name'), function (Blueprint $table) {
+        Schema::connection(config('satusehatintegration.database_connection_master'))->create(config('kfa_alkes_table_name'), function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('kfa_code');
-            $table->text('product_template')->nullable();
+            $table->string('kfa_code', 32)->unique();
             $table->text('display_name')->nullable();
-            $table->string('brand')->nullable();
-            $table->string('nie')->nullable();
-            $table->string('manufacturer')->nullable();
-            $table->string('type_code')->nullable();
-            $table->string('type_name')->nullable();
-            $table->string('type_group')->nullable();
-            $table->string('uom')->nullable();
-            $table->string('dosage_form')->nullable();
-            $table->string('net_weight')->nullable();
-            $table->string('net_weight_uom')->nullable();
-            $table->string('volume')->nullable();
-            $table->string('volume_uom')->nullable();
-            $table->string('het_price')->nullable();
-            $table->string('fix_price')->nullable();
-            $table->boolean('active')->nullable();
-            $table->string('status')->nullable();
-            $table->text('variants')->nullable();
+            $table->text('product_template')->nullable();
+            $table->string('product_template_code', 32)->nullable();
+            $table->string('brand', 500)->nullable();
+            $table->string('manufacturer', 255)->nullable();
+            $table->string('registrar', 255)->nullable();
+            $table->string('type_code', 32)->nullable();
+            $table->string('type_name', 100)->nullable();
+            $table->string('type_group', 32)->nullable();
+            $table->string('uom', 100)->nullable();
+            $table->string('dosage_form', 100)->nullable();
+            $table->string('nie', 100)->nullable();
+            $table->boolean('active')->nullable()->default(true);
+            $table->string('status', 32)->nullable()->default('valid');
+            $table->string('fix_price', 32)->nullable();
+            $table->string('het_price', 32)->nullable();
+            $table->string('produksi_buatan', 32)->nullable();
+            $table->boolean('tayang_lkpp')->nullable()->default(false);
+            $table->string('kode_lkpp', 255)->nullable();
+            $table->string('net_weight', 64)->nullable();
+            $table->string('net_weight_uom', 32)->nullable();
+            $table->string('volume', 64)->nullable();
+            $table->string('volume_uom', 32)->nullable();
+            $table->string('med_dev_kategori', 255)->nullable();
+            $table->string('med_dev_subkategori', 255)->nullable();
+            $table->string('med_dev_jenis', 255)->nullable();
+            $table->string('med_dev_kelas_risiko', 100)->nullable();
+            $table->timestamp('kfa_updated_at')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
-        Schema::connection(config('satusehatintegration.database_connection_master'))->dropIfExists(config('satusehatintegration.kfa_alkes_table_name'));
+        Schema::connection(config('satusehatintegration.database_connection_master'))->dropIfExists(config('kfa_alkes_table_name'));
     }
 }

@@ -12,7 +12,7 @@ class KemkesTermSeeder extends CsvSeeder
      * @return void
      */
     public function __construct(){
-        $this->file = base_path().'/database/seeders/csv/kemkesterm.csv.stub';
+        $this->file = base_path().'/database/seeders/csv/kemkesterm.csv';
         $this->tablename = config('satusehatintegration.kemkesterm_table_name');
         $this->delimiter = ';';
     }

@@ -12,7 +12,7 @@ class KfaAlkesSeeder extends CsvSeeder
      * @return void
      */
     public function __construct(){
-        $this->file = base_path().'/database/seeders/csv/kfa_alkes.csv.stub';
+        $this->file = base_path().'/database/seeders/csv/kfa_alkes.csv';
         $this->tablename = config('satusehatintegration.kfa_alkes_table_name');
         $this->delimiter = ';';
     }

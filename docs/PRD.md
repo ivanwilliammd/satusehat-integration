@@ -22,7 +22,7 @@ Measured 2026-11-17 (file counts in this repository):
 | `src/Terminology/` | 24 classes |
 | `src/Queue/` (SQLite queue: worker, DLQ, rate limit) | 8 classes |
 | `src/Console/Commands/` | 3 commands |
-| `database/seeders/csv/*.stub` (master data) | 18 files |
+| `database/seeders/csv/` (master data) | 0 files shipped — the 107 MB of exports are downloaded from terminology.ivanmd.id/unduh |
 | Test methods / assertions | 1.933 / 4.672, 0 failing |
 
 ## 2. Background and problem
