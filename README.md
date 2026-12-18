@@ -2,7 +2,7 @@
 
 > **Open-source PHP library for integrating with SATUSEHAT** — Indonesia's national health data platform powered by FHIR R4. Works standalone (native PHP) or with Laravel.
 
-[![PHP](https://img.shields.io/badge/PHP-8.1%2B-purple)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple)](https://php.net)
 [![FHIR R4](https://img.shields.io/badge/FHIR-R4-orange)](https://hl7.org/fhir/R4/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Latest Version](https://img.shields.io/packagist/v/ivanwilliammd/satusehat-integration)](https://packagist.org/packages/ivanwilliammd/satusehat-integration)

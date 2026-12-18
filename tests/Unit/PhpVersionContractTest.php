@@ -37,20 +37,28 @@ class PhpVersionContractTest extends TestCase
         'T_ENUM' => '8.1',
     ];
 
-    public function test_declared_php_floor_matches_what_src_actually_needs(): void
+    public function test_declared_php_floor_covers_what_src_actually_needs(): void
     {
         $floor = $this->floorFromSource();
 
         $this->assertNotNull($floor, 'sapuan tidak menemukan satu pun konstruksi bertanda versi — pemeriksa hampa, bukan kode bersih');
 
-        $this->assertSame(
-            $floor,
-            $this->declaredFloor(),
-            "src/ butuh PHP {$floor}, tetapi composer.json masih mengizinkan versi di bawahnya. "
+        $this->assertTrue(
+            version_compare($this->declaredFloor(), $floor, '>='),
+            "src/ butuh PHP {$floor}, tetapi composer.json mengizinkan versi di bawahnya. "
             .'Pemakai di versi itu memasang paketnya lalu mendapat parse error saat kelas dimuat.'
         );
     }
 
+    /**
+     * Lantai yang dijanjikan BOLEH lebih tinggi dari kebutuhan sintaks `src/`, dan sejak
+     * 2026-12-18 memang lebih tinggi: `illuminate/*` 11 ke atas menuntut PHP ^8.2, sementara
+     * baris 8–10 hanya bisa memakai `nesbot/carbon` 2.x yang tidak punya rilis bebas advisory
+     * (PKSA-f7y1-63y2-26n7 dan PKSA-4m8w-st5d-6d84 berlaku sampai 3.15.1, tanpa perbaikan di
+     * 2.x). Akibatnya janji ^8.1 tidak bisa dipasang bersih sama sekali — CI PHP 8.1 gagal saat
+     * resolusi sebelum satu tes pun berjalan. Karena itu uji ini memeriksa arah sebaliknya:
+     * lantai tidak boleh LEBIH RENDAH dari sintaks, dan lantai itulah yang dijalankan CI.
+     */
     public function test_the_declared_floor_is_actually_run_by_ci(): void
     {
         $file = dirname(__DIR__, 2).'/.github/workflows/run-tests.yml';
