@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 # Windows memakai cp1252 sebagai encoding konsol; dokumen ini berisi karakter non-ASCII dan
@@ -47,7 +48,11 @@ def load_definitions() -> dict:
              "https://hl7.org/fhir/R4/definitions.json.zip"],
             check=True,
         )
-        subprocess.run(["unzip", "-o", "-q", str(R4_DIR / "definitions.json.zip"), "-d", str(R4_DIR)], check=True)
+        # zipfile, bukan `unzip`: runner Windows tidak punya binari itu, dan tiga uji
+        # R4TriageTest gagal di sana karena FileNotFoundError — bukan karena dokumennya
+        # tidak sinkron. Stdlib ada di semua platform.
+        with zipfile.ZipFile(R4_DIR / "definitions.json.zip") as archive:
+            archive.extractall(R4_DIR)
     entries = json.loads(source.read_text(encoding="utf-8"))
     allowed = {}
     for entry in entries["entry"]:
