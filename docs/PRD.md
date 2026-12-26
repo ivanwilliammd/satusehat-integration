@@ -11,7 +11,7 @@ SATUSEHAT, the national health data platform of the Indonesian Ministry of Healt
 client**: it assembles resources, signs OAuth2 requests, and reads responses. It is **not** a FHIR
 server and stores no clinical data.
 
-Measured 2026-11-17 (file counts in this repository):
+Measured 2026-12-26 (file counts and a fresh `vendor/bin/phpunit` run in this repository):
 
 | Part | Count |
 |---|---|
@@ -23,7 +23,7 @@ Measured 2026-11-17 (file counts in this repository):
 | `src/Queue/` (SQLite queue: worker, DLQ, rate limit) | 8 classes |
 | `src/Console/Commands/` | 3 commands |
 | `database/seeders/csv/` (master data) | 0 files shipped — the 107 MB of exports are downloaded from terminology.ivanmd.id/unduh |
-| Test methods / assertions | 1.933 / 4.672, 0 failing |
+| Test methods / assertions | 1.993 / 4.852, 0 failing |
 
 ## 2. Background and problem
 
@@ -60,7 +60,7 @@ The problems this library answers:
 | Sends survive token expiry | `SSRequest` refreshes the token itself and retries once |
 | Errors are actionable | Rule codes mapped to human messages (`SSValidationError`) |
 | No lost sends | Persistent queue + DLQ + attempt counter |
-| Master data ready to use | 18 CSV files + seeders, one command |
+| Master data ready to use | Seeders + `.stub` migrations; the 18 CSV exports are downloaded from terminology.ivanmd.id/unduh (not shipped, 107 MB) |
 | Cross-language parity | PHP/Node/Python/Go share one release number; Rust carries its own while it is not equal |
 
 ## 5. Scope
@@ -73,7 +73,7 @@ The problems this library answers:
 - Persistent SQLite queue: `EnqueueSatusehat`, `ProcessSatusehatQueue`, `QueueStatusSatusehat`, worker,
   DLQ, rate limiter, monitor.
 - Mapping of 558 validation rule codes and 14 error response shapes.
-- Master data (18 CSVs) + seeders + `.stub` migration for applications that use them.
+- Seeders + `.stub` migration for the 18 national master-data datasets; the CSV exports themselves are downloaded from terminology.ivanmd.id/unduh and are not shipped in the package.
 - `TerminologyClient`: client for SmarTerm (`terminology.ivanmd.id`) — Sanctum PAT **or** OIDC
   client_credentials with automatic refresh.
 - `TenantCredentialResolver`: per-tenant credentials (env / array / database) for multitenant apps.
@@ -101,11 +101,11 @@ Status is measured from files in the repository, not from intent.
 | FR-06 | Response wrapped: success, error message, resource id | Present: `SSResponse` |
 | FR-07 | Validation rule codes mapped to messages | Present: `SSValidationError` (558 rules, 14 response types) |
 | FR-08 | Persistent queue with retries, DLQ, rate limiter, monitoring | Present: `src/Queue` (8 classes) + 3 artisan commands |
-| FR-09 | National master data seedable from CSV | Present: 18 CSVs + seeders + `.stub` migration |
+| FR-09 | National master data seedable from CSV | Present: seeders + `.stub` migration for 18 datasets; the CSVs are downloaded (not shipped) |
 | FR-10 | Terminology client (SmarTerm) with two auth modes | Present: `TerminologyClient` |
 | FR-11 | Per-tenant credentials without copying code | Present: `TenantCredentialResolver` |
 | FR-12 | Laravel support (service provider, config, migrations) and plain PHP | Present: `SatusehatIntegrationServiceProvider` |
-| FR-13 | Every path above has automated tests | Present: 1.933 test methods |
+| FR-13 | Every path above has automated tests | Present: 1.993 test methods / 4.852 assertions |
 | FR-14 | Behavioural parity with the Node/Python/Go/Rust SDKs | Active: `docs/PARITY.md` plus the conformance corpus |
 
 ## 7. Non-functional requirements

@@ -25,7 +25,7 @@ section 4 rather than discovered by a user.
 | FHIR parsers | 142 | 142 | 141 | 142 | 136 |
 | Persistent queue | 8 modules | 8 modules | 8 modules | 8 modules | 1 module |
 | Terminology client | 23 modules | 23 modules | 24 modules | 23 modules | 1 module |
-| Tests | 1.933 (4.672 assertions) | 1.279 | 2.219 (+1 skipped) | 555 runs / 494 functions | 381 |
+| Tests | 1.993 (4.852 assertions) | 1.279 | 2.219 (+1 skipped) | 555 runs / 494 functions | 381 |
 | Parity tracker | `SYNC_MANIFEST.json` | same | same | `v4/SYNC_MANIFEST.json` | same |
 
 Readers should treat the columns as **measured**, not as a claim of equality: the counts come from

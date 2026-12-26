@@ -166,7 +166,7 @@ integration is a wrong answer, not a fast one.
 SATUSEHAT_ENV=DEV vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests
 ```
 
-1.933 test methods, 4.672 assertions. CI runs the suite on Linux, macOS, and Windows for each supported
+1.993 test methods, 4.852 assertions. CI runs the suite on Linux, macOS, and Windows for each supported
 PHP version.
 
 ## 10. Architecture decisions
